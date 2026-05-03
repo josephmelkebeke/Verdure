@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdure — Traiteur végétarien bruxellois</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1C2118;
+    --green: #3A6B35;
+    --green-light: #5E9A57;
+    --green-pale: #D6E8D3;
+    --amber: #C8843A;
+    --amber-pale: #F5E6D3;
+    --red: #B84040;
+    --red-pale: #F5DEDE;
+    --text: #1C2118;
+    --text-muted: #6B7266;
+    --border: rgba(28,33,24,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--dark);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 64px;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--cream); letter-spacing: 0.05em; }
+  .nav-logo span { color: var(--green-light); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: rgba(245,240,232,0.7); text-decoration: none; font-size: 0.875rem; font-weight: 400; letter-spacing: 0.03em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-cta { background: var(--green); color: var(--cream); border: none; padding: 0.5rem 1.25rem; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; cursor: pointer; letter-spacing: 0.03em; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--green-light); }
+
+  .hero {
+    min-height: 92vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    background: var(--dark);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem;
+  }
+  .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green-light); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: 4.5rem; line-height: 1.05; color: var(--cream); font-weight: 400; }
+  .hero-title em { color: var(--green-light); font-style: italic; display: block; }
+  .hero-sub { font-size: 1.0625rem; color: rgba(245,240,232,0.65); margin-top: 1.5rem; max-width: 38ch; line-height: 1.7; font-weight: 300; }
+  .hero-actions { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--green); color: var(--cream); border: none; padding: 0.875rem 1.75rem; font-family: 'DM Sans', sans-serif; font-size: 0.9375rem; cursor: pointer; border-radius: 2px; font-weight: 500; letter-spacing: 0.02em; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--green-light); }
+  .btn-outline { background: transparent; color: var(--cream); border: 1px solid rgba(245,240,232,0.35); padding: 0.875rem 1.75rem; font-family: 'DM Sans', sans-serif; font-size: 0.9375rem; cursor: pointer; border-radius: 2px; font-weight: 400; letter-spacing: 0.02em; transition: border-color 0.2s; }
+  .btn-outline:hover { border-color: var(--cream); }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgba(245,240,232,0.12); }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--cream); font-weight: 700; }
+  .hero-stat-label { font-size: 0.8125rem; color: rgba(245,240,232,0.5); margin-top: 0.125rem; }
+
+  .hero-right {
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem;
+  }
+  .hero-visual {
+    width: 100%; max-width: 480px;
+    background: var(--cream);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(28,33,24,0.18);
+  }
+  .dish-img-hero {
+    height: 240px; background: linear-gradient(135deg, #4a7c59 0%, #2d5a3d 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .dish-img-hero-inner { font-size: 5rem; text-align: center; }
+  .dish-season-tag {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--cream); color: var(--green); font-size: 0.75rem; font-weight: 500;
+    padding: 0.25rem 0.625rem; border-radius: 2px; letter-spacing: 0.05em;
+  }
+  .dish-card-body { padding: 1.5rem; }
+  .dish-card-title { font-family: 'Playfair Display', serif; font-size: 1.375rem; font-weight: 400; }
+  .dish-card-desc { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.375rem; line-height: 1.6; }
+  .eco-score-row { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
+  .eco-score-badge { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.125rem; font-family: 'Playfair Display', serif; flex-shrink: 0; background: var(--green); color: var(--cream); }
+  .eco-bar-wrap { flex: 1; }
+  .eco-bar-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+  .eco-segments { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; }
+  .seg { height: 100%; }
+  .seg-a { background: var(--green); }
+  .seg-b { background: var(--green-light); }
+  .seg-c { background: var(--amber); }
+  .origin-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 1rem; }
+  .origin-tag { font-size: 0.6875rem; background: var(--green-pale); color: var(--green); padding: 0.2rem 0.5rem; border-radius: 2px; font-weight: 500; }
+
+  section { padding: 6rem 3rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2.75rem; font-weight: 400; line-height: 1.15; }
+  .section-sub { font-size: 1.0625rem; color: var(--text-muted); margin-top: 0.75rem; max-width: 52ch; line-height: 1.7; font-weight: 300; }
+
+  .score-section { background: var(--dark); }
+  .score-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; margin-top: 3rem; background: rgba(245,240,232,0.08); border: 1px solid rgba(245,240,232,0.08); }
+  .score-cat { background: var(--dark); padding: 1.75rem 1.25rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; transition: background 0.2s; }
+  .score-cat:hover { background: rgba(245,240,232,0.04); }
+  .score-letter { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; }
+  .score-a .score-letter { color: #5bc44d; }
+  .score-b .score-letter { color: #8bce5c; }
+  .score-c .score-letter { color: #f0c050; }
+  .score-d .score-letter { color: #e08030; }
+  .score-e .score-letter { color: #d45050; }
+  .score-name { font-size: 0.8125rem; font-weight: 500; color: var(--cream); }
+  .score-desc { font-size: 0.8125rem; color: rgba(245,240,232,0.5); line-height: 1.55; }
+  .score-examples { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: auto; }
+  .score-ex { font-size: 0.6875rem; background: rgba(245,240,232,0.08); color: rgba(245,240,232,0.5); padding: 0.2rem 0.5rem; border-radius: 2px; }
+
+  .trace-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+  .trace-steps { display: flex; flex-direction: column; gap: 0; }
+  .trace-step { display: flex; gap: 1.25rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+  .trace-step:last-child { border-bottom: none; }
+  .trace-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 1.125rem; flex-shrink: 0; }
+  .trace-content { flex: 1; }
+  .trace-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); font-weight: 500; margin-bottom: 0.25rem; }
+  .trace-value { font-family: 'Playfair Display', serif; font-size: 1.125rem; }
+  .trace-detail { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.25rem; }
+  .trace-score-pill { display: inline-flex; align-items: center; gap: 0.375rem; background: var(--green); color: var(--cream); font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.625rem; border-radius: 10px; margin-top: 0.375rem; }
+
+  .ingredient-table { background: white; border-radius: 4px; border: 1px solid var(--border); overflow: hidden; }
+  .ing-header { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 0.75rem 1.25rem; background: var(--dark); }
+  .ing-header span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,240,232,0.5); font-weight: 400; }
+  .ing-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--border); align-items: center; }
+  .ing-row:last-child { border-bottom: none; }
+  .ing-row:hover { background: var(--cream); }
+  .ing-name { font-size: 0.9375rem; }
+  .ing-origin { font-size: 0.8125rem; color: var(--text-muted); }
+  .ing-km { font-size: 0.875rem; color: var(--text-muted); font-weight: 500; }
+  .ing-badge { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 0.8125rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+  .badge-a { background: var(--green); color: white; }
+  .badge-b { background: var(--green-light); color: white; }
+  .badge-c { background: var(--amber); color: white; }
+
+  .menu-filters { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+  .filter-btn { padding: 0.5rem 1.125rem; border: 1px solid var(--border); background: white; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; cursor: pointer; transition: all 0.2s; color: var(--text); }
+  .filter-btn.active, .filter-btn:hover { background: var(--green); color: var(--cream); border-color: var(--green); }
+
+  .dishes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .dish-card { background: white; border-radius: 4px; border: 1px solid var(--border); overflow: hidden; cursor: pointer; transition: box-shadow 0.2s, transform 0.2s; }
+  .dish-card:hover { box-shadow: 0 12px 32px rgba(28,33,24,0.1); transform: translateY(-2px); }
+  .dish-img { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; position: relative; }
+  .dish-img-bg-1 { background: linear-gradient(135deg, #4a7c59, #2d5a3d); }
+  .dish-img-bg-2 { background: linear-gradient(135deg, #7c6a4a, #5a3d2d); }
+  .dish-img-bg-3 { background: linear-gradient(135deg, #4a5c7c, #2d3d5a); }
+  .dish-img-bg-4 { background: linear-gradient(135deg, #7c4a6a, #5a2d4a); }
+  .dish-img-bg-5 { background: linear-gradient(135deg, #6a7c4a, #4a5a2d); }
+  .dish-img-bg-6 { background: linear-gradient(135deg, #7c7a4a, #5a582d); }
+  .dish-season-pill { position: absolute; top: 0.75rem; right: 0.75rem; background: rgba(0,0,0,0.35); color: white; font-size: 0.6875rem; font-weight: 500; padding: 0.25rem 0.5rem; border-radius: 2px; letter-spacing: 0.04em; }
+  .dish-body { padding: 1.25rem; }
+  .dish-title { font-family: 'Playfair Display', serif; font-size: 1.125rem; font-weight: 400; }
+  .dish-origin { font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.25rem; }
+  .dish-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.875rem; border-top: 1px solid var(--border); }
+  .dish-price { font-size: 1.0625rem; font-weight: 500; }
+  .dish-score-mini { display: flex; align-items: center; gap: 0.375rem; }
+  .score-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-a { background: var(--green); }
+  .dot-b { background: var(--green-light); }
+  .dot-c { background: var(--amber); }
+  .score-label-mini { font-size: 0.8125rem; font-weight: 600; color: var(--green); }
+
+  .compare-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .compare-card { background: white; border-radius: 4px; border: 1px solid var(--border); overflow: hidden; }
+  .compare-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .compare-tag { font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.5rem; }
+  .tag-verdure { color: var(--green); }
+  .tag-conv { color: var(--text-muted); }
+  .compare-dish-name { font-family: 'Playfair Display', serif; font-size: 1.375rem; font-weight: 400; }
+  .compare-body { padding: 1.5rem; }
+  .compare-metrics { display: flex; flex-direction: column; gap: 0.875rem; }
+  .metric-row { display: flex; align-items: center; gap: 0.875rem; }
+  .metric-icon { font-size: 1rem; width: 24px; text-align: center; }
+  .metric-label { font-size: 0.875rem; color: var(--text-muted); min-width: 120px; }
+  .metric-value { font-size: 0.875rem; font-weight: 500; }
+  .metric-bar { height: 6px; border-radius: 3px; }
+  .metric-bar-wrap { flex: 1; display: flex; align-items: center; gap: 0.5rem; }
+  .bar-good { background: var(--green); }
+  .bar-bad { background: var(--red); }
+  .compare-score-big { text-align: center; padding: 1.5rem; border-top: 1px solid var(--border); }
+  .score-circle { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; margin: 0 auto 0.5rem; }
+  .sc-a { background: var(--green); color: white; }
+  .sc-e { background: var(--red-pale); color: var(--red); border: 2px solid var(--red); }
+
+  .delivery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+  .delivery-card { border: 1px solid rgba(245,240,232,0.12); padding: 2rem; border-radius: 4px; }
+  .delivery-card-icon { font-size: 2.5rem; margin-bottom: 1.25rem; }
+  .delivery-card-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--cream); font-weight: 400; margin-bottom: 0.75rem; }
+  .delivery-card-tag { display: inline-block; background: var(--green); color: var(--cream); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.625rem; border-radius: 2px; margin-bottom: 1rem; }
+  .delivery-card-desc { font-size: 0.9375rem; color: rgba(245,240,232,0.6); line-height: 1.7; font-weight: 300; }
+  .delivery-features { display: flex; flex-direction: column; gap: 0.625rem; margin-top: 1.25rem; }
+  .delivery-feat { display: flex; align-items: center; gap: 0.625rem; font-size: 0.875rem; color: rgba(245,240,232,0.75); }
+  .feat-check { color: var(--green-light); font-size: 1rem; }
+
+  .consigne-flow { display: flex; align-items: stretch; margin-top: 3rem; gap: 0; }
+  .consigne-step { flex: 1; padding: 2rem 1.5rem; border: 1px solid var(--border); margin-left: -1px; text-align: center; background: white; }
+  .consigne-step:first-child { margin-left: 0; border-radius: 4px 0 0 4px; }
+  .consigne-step:last-child { border-radius: 0 4px 4px 0; }
+  .consigne-step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--dark); color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 600; margin: 0 auto 1rem; }
+  .consigne-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .consigne-step-title { font-family: 'Playfair Display', serif; font-size: 1.0625rem; margin-bottom: 0.5rem; }
+  .consigne-step-desc { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; }
+  .cashback-note { background: var(--amber-pale); border: 1px solid rgba(200,132,58,0.25); border-radius: 4px; padding: 1.25rem 1.5rem; margin-top: 1.5rem; display: flex; align-items: flex-start; gap: 0.875rem; }
+  .cashback-icon { font-size: 1.25rem; flex-shrink: 0; }
+  .cashback-text { font-size: 0.9375rem; color: #7a5020; line-height: 1.6; }
+
+  .producers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .producer-card { background: rgba(245,240,232,0.04); border: 1px solid rgba(245,240,232,0.1); border-radius: 4px; padding: 1.5rem; }
+  .producer-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 1.375rem; margin-bottom: 1rem; }
+  .producer-method { display: inline-block; background: var(--green-pale); color: var(--green); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 2px; margin-top: 0.75rem; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(28,33,24,0.6); z-index: 200; align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--cream); width: 90%; max-width: 760px; max-height: 90vh; overflow-y: auto; border-radius: 4px; }
+  .modal-header { background: var(--dark); padding: 2rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.875rem; color: var(--cream); font-weight: 400; }
+  .modal-close { background: none; border: none; color: rgba(245,240,232,0.5); font-size: 1.5rem; cursor: pointer; line-height: 1; padding: 0; }
+  .modal-close:hover { color: var(--cream); }
+  .modal-body { padding: 2rem; }
+
+  footer { background: var(--dark); color: rgba(245,240,232,0.5); padding: 3rem; display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--cream); }
+  .footer-logo span { color: var(--green-light); font-style: italic; }
+  .footer-text { font-size: 0.875rem; line-height: 1.7; max-width: 40ch; text-align: center; }
+  .footer-right { font-size: 0.8125rem; text-align: right; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Verdure<span>.</span></div>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#score">Score écologique</a>
+    <a href="#livraison">Livraison</a>
+    <a href="#producteurs">Producteurs</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Commander</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Traiteur végétarien · Bruxelles</div>
+    <h1 class="hero-title">
+      Du champ
+      <em>à votre table.</em>
+    </h1>
+    <p class="hero-sub">Repas végétariens préparés à partir de produits locaux, saisonniers et traçables. Livrés à vélo dans des plats consignés. Score écologique garanti pour chaque recette.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Voir le menu de saison</button>
+      <button class="btn-outline" onclick="document.getElementById('score').scrollIntoView({behavior:'smooth'})">Notre système de score</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">≤ 80km</div>
+        <div class="hero-stat-label">distance max. ingrédients</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">livraison vélo ou électrique</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">0 jet</div>
+        <div class="hero-stat-label">aucun produit importé par avion</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="dish-img-hero">
+        <div class="dish-img-hero-inner">🥘</div>
+        <div class="dish-season-tag">🌿 Printemps</div>
+      </div>
+      <div class="dish-card-body">
+        <div class="dish-card-title">Risotto aux asperges du Brabant</div>
+        <div class="dish-card-desc">Asperges de Vilvorde, riz arborio belge, parmesan, herbes fraîches du labo.</div>
+        <div class="eco-score-row">
+          <div class="eco-score-badge">A</div>
+          <div class="eco-bar-wrap">
+            <div class="eco-bar-label">Composition écologique du plat</div>
+            <div class="eco-segments">
+              <div class="seg seg-a" style="width:65%;"></div>
+              <div class="seg seg-b" style="width:25%;"></div>
+              <div class="seg seg-c" style="width:10%;"></div>
+            </div>
+            <div style="display:flex;gap:0.5rem;margin-top:0.3rem;">
+              <span style="font-size:0.65rem;color:var(--green);font-weight:600;">65% A</span>
+              <span style="font-size:0.65rem;color:var(--green-light);font-weight:600;">25% B</span>
+              <span style="font-size:0.65rem;color:var(--amber);font-weight:600;">10% C</span>
+            </div>
+          </div>
+        </div>
+        <div class="origin-tags">
+          <span class="origin-tag">📍 Vilvorde</span>
+          <span class="origin-tag">📍 Brabant flamand</span>
+          <span class="origin-tag">🚲 Livraison vélo</span>
+          <span class="origin-tag">♻️ Plat consigné</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORE -->
+<section class="score-section" id="score">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:var(--green-light);">Transparence totale</div>
+    <h2 class="section-title" style="color:var(--cream);">Le système de score <em style="font-style:italic;color:var(--green-light);">par ingrédient</em></h2>
+    <p class="section-sub" style="color:rgba(245,240,232,0.6);">Chaque ingrédient est classé en 5 catégories selon son mode de culture, son énergie, sa distance et son emballage. Écologie d'abord : un produit d'Espagne cultivé durablement peut battre un produit belge sous serre à gaz.</p>
+    <div class="score-grid">
+      <div class="score-cat score-a">
+        <div class="score-letter">A</div>
+        <div class="score-name">Idéal</div>
+        <div class="score-desc">Plein champ local, saisonnier, Bruxelles ou Brabant (&lt;80km), livraison groupée ou vélo.</div>
+        <div class="score-examples">
+          <span class="score-ex">Asperges Vilvorde</span>
+          <span class="score-ex">Carottes Grez-Doiceau</span>
+          <span class="score-ex">Pommes de terre Wallonie</span>
+        </div>
+      </div>
+      <div class="score-cat score-b">
+        <div class="score-letter">B</div>
+        <div class="score-name">Très bon</div>
+        <div class="score-desc">Local sous serre non chauffée, hydroponie bas carbone, énergie renouvelable ou chaleur fatale.</div>
+        <div class="score-examples">
+          <span class="score-ex">Laitue hydro BXL</span>
+          <span class="score-ex">Herbes Urban Farmers</span>
+          <span class="score-ex">Champignons Laeken</span>
+        </div>
+      </div>
+      <div class="score-cat score-c">
+        <div class="score-letter">C</div>
+        <div class="score-name">Acceptable</div>
+        <div class="score-desc">Import de saison non aérien, agriculture raisonnée. Tomates Maroc en été, citrons Espagne, légumineuses France.</div>
+        <div class="score-examples">
+          <span class="score-ex">Lentilles du Puy</span>
+          <span class="score-ex">Tomates Maroc (été)</span>
+          <span class="score-ex">Amandes Espagne</span>
+        </div>
+      </div>
+      <div class="score-cat score-d">
+        <div class="score-letter">D</div>
+        <div class="score-name">Limité</div>
+        <div class="score-desc">Local très énergivore (serre gaz, éclairage artificiel intensif) ou import à fort impact hydrique/emballage.</div>
+        <div class="score-examples">
+          <span class="score-ex">Serre chauffée gaz</span>
+          <span class="score-ex">Tomates hiver BXL</span>
+          <span class="score-ex">Avocat (Pérou)</span>
+        </div>
+      </div>
+      <div class="score-cat score-e">
+        <div class="score-letter">E</div>
+        <div class="score-name">Exclu</div>
+        <div class="score-desc">Fret aérien, serre fossile très intensive, produit hors saison de longue distance. Nous n'utilisons jamais ces produits.</div>
+        <div class="score-examples">
+          <span class="score-ex">Haricots Kenya (avion)</span>
+          <span class="score-ex">Fraises Maroc (hiver)</span>
+          <span class="score-ex">Myrtilles Chili</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;padding:1.75rem;border:1px solid rgba(245,240,232,0.12);border-radius:4px;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;">
+      <div>
+        <div style="font-size:0.75rem;color:rgba(245,240,232,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">Ce qu'on demande</div>
+        <div style="font-size:0.9375rem;color:rgba(245,240,232,0.85);line-height:1.6;">Origine exacte, mode de culture, type d'énergie, distance au labo, emballage, pertes moyennes.</div>
+      </div>
+      <div>
+        <div style="font-size:0.75rem;color:rgba(245,240,232,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">Ce qu'on affiche</div>
+        <div style="font-size:0.9375rem;color:rgba(245,240,232,0.85);line-height:1.6;">% A/B/C par plat, km moyens, part belge, part BXL/Brabant, justification de tout import.</div>
+      </div>
+      <div>
+        <div style="font-size:0.75rem;color:rgba(245,240,232,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">Notre engagement</div>
+        <div style="font-size:0.9375rem;color:rgba(245,240,232,0.85);line-height:1.6;">Score global visé ≥ 80% A+B par plat. Zéro catégorie E. Catégorie D justifiée et compensée.</div>
+      </div>
+      <div>
+        <div style="font-size:0.75rem;color:rgba(245,240,232,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">Mise à jour</div>
+        <div style="font-size:0.9375rem;color:rgba(245,240,232,0.85);line-height:1.6;">Scores recalculés à chaque changement de fournisseur ou de saison. Données auditées chaque trimestre.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACABILITE -->
+<section style="background:white;padding:6rem 3rem;">
+  <div class="section-inner">
+    <div class="section-eyebrow">Traçabilité ingrédient par ingrédient</div>
+    <h2 class="section-title">La fiche complète <em style="font-style:italic;">d'un plat</em></h2>
+    <p class="section-sub">Pour chaque recette, consultez la fiche détaillée de chaque ingrédient, de la production jusqu'à votre porte.</p>
+    <div class="trace-grid">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.375rem;margin-bottom:1.5rem;">Risotto asperges du Brabant</div>
+        <div class="trace-steps">
+          <div class="trace-step">
+            <div class="trace-icon">🌱</div>
+            <div class="trace-content">
+              <div class="trace-label">Production</div>
+              <div class="trace-value">Ferme Van Damme, Vilvorde</div>
+              <div class="trace-detail">Plein champ, agriculture bio certifiée, sol argilo-limoneux, pas d'irrigation artificielle.</div>
+              <div class="trace-score-pill">A — Plein champ local bio</div>
+            </div>
+          </div>
+          <div class="trace-step">
+            <div class="trace-icon">⚡</div>
+            <div class="trace-content">
+              <div class="trace-label">Énergie de culture</div>
+              <div class="trace-value">Solaire + chaleur naturelle</div>
+              <div class="trace-detail">Aucune serre. Saison printemps-été uniquement. Zéro énergie fossile pour la culture.</div>
+              <div class="trace-score-pill">A — Zéro énergie fossile</div>
+            </div>
+          </div>
+          <div class="trace-step">
+            <div class="trace-icon">🚛</div>
+            <div class="trace-content">
+              <div class="trace-label">Transport fournisseur → labo</div>
+              <div class="trace-value">12 km · Camion électrique, groupé</div>
+              <div class="trace-detail">Livraison 2x/semaine avec 3 autres producteurs de la zone, véhicule 100% électrique.</div>
+              <div class="trace-score-pill">A — Électrique groupé &lt;20km</div>
+            </div>
+          </div>
+          <div class="trace-step">
+            <div class="trace-icon">🥘</div>
+            <div class="trace-content">
+              <div class="trace-label">Transformation au labo</div>
+              <div class="trace-value">Cuisine centrale Anderlecht</div>
+              <div class="trace-detail">Électricité verte (contrat 100% renouvelable), zéro déchets organiques (compostage partenaire).</div>
+              <div class="trace-score-pill">A — Labo vert</div>
+            </div>
+          </div>
+          <div class="trace-step">
+            <div class="trace-icon">🚲</div>
+            <div class="trace-content">
+              <div class="trace-label">Livraison finale</div>
+              <div class="trace-value">Vélo cargo · Plat consigné</div>
+              <div class="trace-detail">Rayon max. 15km depuis le labo. Plat inox réutilisable, sac isotherme consigné.</div>
+              <div class="trace-score-pill">A — Zéro émission last mile</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.0625rem;margin-bottom:1rem;">Détail par ingrédient</div>
+        <div class="ingredient-table">
+          <div class="ing-header">
+            <span>Ingrédient</span><span>Origine</span><span>Distance</span><span>Score</span>
+          </div>
+          <div class="ing-row"><div class="ing-name">Asperges blanches</div><div class="ing-origin">Vilvorde, BXL</div><div class="ing-km">12 km</div><div><span class="ing-badge badge-a">A</span></div></div>
+          <div class="ing-row"><div class="ing-name">Riz arborio</div><div class="ing-origin">France (Camargue)</div><div class="ing-km">920 km</div><div><span class="ing-badge badge-c">C</span></div></div>
+          <div class="ing-row"><div class="ing-name">Beurre fermier</div><div class="ing-origin">Liège, Belgique</div><div class="ing-km">95 km</div><div><span class="ing-badge badge-b">B</span></div></div>
+          <div class="ing-row"><div class="ing-name">Parmesan (AOP)</div><div class="ing-origin">Émilie-Romagne, IT</div><div class="ing-km">1040 km</div><div><span class="ing-badge badge-c">C</span></div></div>
+          <div class="ing-row"><div class="ing-name">Oignon nouveau</div><div class="ing-origin">Grez-Doiceau, BW</div><div class="ing-km">38 km</div><div><span class="ing-badge badge-a">A</span></div></div>
+          <div class="ing-row"><div class="ing-name">Herbes fraîches</div><div class="ing-origin">Hydroponie, BXL</div><div class="ing-km">4 km</div><div><span class="ing-badge badge-b">B</span></div></div>
+          <div class="ing-row"><div class="ing-name">Bouillon légumes</div><div class="ing-origin">Labo (maison)</div><div class="ing-km">0 km</div><div><span class="ing-badge badge-a">A</span></div></div>
+          <div class="ing-row" style="background:var(--cream);">
+            <div style="font-size:0.8125rem;font-weight:500;">Score global</div><div></div>
+            <div style="font-size:0.8125rem;font-weight:500;">∅ 18 km</div>
+            <div><span class="ing-badge badge-a" style="width:auto;height:auto;padding:0.2rem 0.625rem;border-radius:10px;font-size:0.75rem;">A · 78%</span></div>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem;padding:1.25rem;background:var(--green-pale);border-radius:4px;border-left:3px solid var(--green);">
+          <div style="font-size:0.8125rem;font-weight:600;color:var(--green);margin-bottom:0.375rem;">Pourquoi le riz n'est pas local ?</div>
+          <div style="font-size:0.875rem;color:#2d5a30;line-height:1.6;">La Belgique ne produit pas de riz arborio. La Camargue est l'alternative la plus proche et la plus durable (culture sans irrigation, non OGM). Nous l'utilisons en attendant de trouver une alternative locale (épeautre belge en cours de test).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section style="background:var(--cream);padding:6rem 3rem;" id="menu">
+  <div class="section-inner">
+    <div class="section-eyebrow">Menu printemps 2026</div>
+    <h2 class="section-title">Repas de saison</h2>
+    <p class="section-sub">Nos plats suivent le rythme des récoltes. Commandez au moins 48h à l'avance — nous préparons à la demande, sans gaspillage.</p>
+    <div class="menu-filters">
+      <button class="filter-btn active" onclick="filterMenu('tous',this)">Tous les plats</button>
+      <button class="filter-btn" onclick="filterMenu('printemps',this)">🌿 Printemps</button>
+      <button class="filter-btn" onclick="filterMenu('annee',this)">📅 Toute l'année</button>
+      <button class="filter-btn" onclick="filterMenu('score-a',this)">⭐ Score A uniquement</button>
+    </div>
+    <div class="dishes-grid" id="dishes-grid">
+      <div class="dish-card" data-season="printemps" data-score="a" onclick="openDish(0)">
+        <div class="dish-img dish-img-bg-1">🥘<div class="dish-season-pill">Printemps · Score A</div></div>
+        <div class="dish-body">
+          <div class="dish-title">Risotto asperges du Brabant</div>
+          <div class="dish-origin">Vilvorde · Grez-Doiceau · BXL</div>
+          <div class="dish-footer">
+            <div class="dish-price">14,90 €</div>
+            <div class="dish-score-mini"><div class="score-dot dot-a"></div><div class="score-dot dot-b"></div><div class="score-dot dot-c"></div><span class="score-label-mini">A · 78%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card" data-season="printemps" data-score="a" onclick="openDish(1)">
+        <div class="dish-img dish-img-bg-5">🥗<div class="dish-season-pill">Printemps · Score A</div></div>
+        <div class="dish-body">
+          <div class="dish-title">Salade jeunes pousses & radis</div>
+          <div class="dish-origin">Hydroponie BXL · Ferme urbaine Laeken</div>
+          <div class="dish-footer">
+            <div class="dish-price">11,50 €</div>
+            <div class="dish-score-mini"><div class="score-dot dot-a"></div><div class="score-dot dot-a"></div><div class="score-dot dot-b"></div><span class="score-label-mini">A · 91%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card" data-season="annee" data-score="a" onclick="openDish(2)">
+        <div class="dish-img dish-img-bg-2">🍲<div class="dish-season-pill">Toute l'année · Score A</div></div>
+        <div class="dish-body">
+          <div class="dish-title">Dal de lentilles corail & légumes racines</div>
+          <div class="dish-origin">Lentilles Puy · Carottes Brabant</div>
+          <div class="dish-footer">
+            <div class="dish-price">12,90 €</div>
+            <div class="dish-score-mini"><div class="score-dot dot-a"></div><div class="score-dot dot-b"></div><div class="score-dot dot-c"></div><span class="score-label-mini">A- · 71%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card" data-season="printemps" data-score="b" onclick="openDish(3)">
+        <div class="dish-img dish-img-bg-3">🥙<div class="dish-season-pill">Printemps · Score B</div></div>
+        <div class="dish-body">
+          <div class="dish-title">Wrap épinards, feta & pignons</div>
+          <div class="dish-origin">Épinards Brabant · Feta Grèce</div>
+          <div class="dish-footer">
+            <div class="dish-price">13,50 €</div>
+            <div class="dish-score-mini"><div class="score-dot dot-a"></div><div class="score-dot dot-b"></div><div class="score-dot dot-c"></div><span class="score-label-mini">B · 65%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card" data-season="annee" data-score="a" onclick="openDish(4)">
+        <div class="dish-img dish-img-bg-6">🫕<div class="dish-season-pill">Toute l'année · Score A</div></div>
+        <div class="dish-body">
+          <div class="dish-title">Potée de légumes d'hiver au miso</div>
+          <div class="dish-origin">Poireaux BW · Panais Hainaut</div>
+          <div class="dish-footer">
+            <div class="dish-price">13,90 €</div>
+            <div class="dish-score-mini"><div class="score-dot dot-a"></div><div class="score-dot dot-a"></div><div class="score-dot dot-c"></div><span class="score-label-mini">A · 85%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card" data-season="printemps" data-score="a" onclick="openDish(5)">
+        <div class="dish-img dish-img-bg-4">🍱<div class="dish-season-pill">Printemps · Score A</div></div>
+        <div class="dish-body">
+          <div class="dish-title">Bento champignons & épeautre belge</div>
+          <div class="dish-origin">Champignons Laeken · Épeautre Namur</div>
+          <div class="dish-footer">
+            <div class="dish-price">15,50 €</div>
+            <div class="dish-score-mini"><div class="score-dot dot-a"></div><div class="score-dot dot-b"></div><div class="score-dot dot-b"></div><span class="score-label-mini">A · 82%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAISON -->
+<section style="background:var(--green-pale);padding:6rem 3rem;">
+  <div class="section-inner">
+    <div class="section-eyebrow">Mise en perspective</div>
+    <h2 class="section-title">Verdure vs. plat conventionnel</h2>
+    <p class="section-sub">Pour chaque recette, nous comparons notre score écologique avec un plat équivalent issu des circuits alimentaires classiques.</p>
+    <div class="compare-cards">
+      <div class="compare-card">
+        <div class="compare-header">
+          <div class="compare-tag tag-verdure">✦ Verdure</div>
+          <div class="compare-dish-name">Risotto asperges du Brabant</div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-metrics">
+            <div class="metric-row"><div class="metric-icon">📍</div><div class="metric-label">Km moyen ingrédients</div><div class="metric-bar-wrap"><div class="metric-bar bar-good" style="width:15%;height:6px;border-radius:3px;"></div><div class="metric-value" style="color:var(--green);">18 km</div></div></div>
+            <div class="metric-row"><div class="metric-icon">🇧🇪</div><div class="metric-label">Part belge</div><div class="metric-bar-wrap"><div class="metric-bar bar-good" style="width:78%;height:6px;border-radius:3px;"></div><div class="metric-value" style="color:var(--green);">78%</div></div></div>
+            <div class="metric-row"><div class="metric-icon">✈️</div><div class="metric-label">Import aérien</div><div class="metric-bar-wrap"><div class="metric-value" style="color:var(--green);font-weight:600;">0%</div></div></div>
+            <div class="metric-row"><div class="metric-icon">♻️</div><div class="metric-label">Emballage</div><div class="metric-bar-wrap"><div class="metric-value" style="color:var(--green);">Plat consigné</div></div></div>
+            <div class="metric-row"><div class="metric-icon">🚲</div><div class="metric-label">Livraison</div><div class="metric-bar-wrap"><div class="metric-value" style="color:var(--green);">Vélo cargo</div></div></div>
+          </div>
+        </div>
+        <div class="compare-score-big">
+          <div class="score-circle sc-a">A</div>
+          <div style="font-size:0.875rem;color:var(--text-muted);">Score global · 78% A+B</div>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-header">
+          <div class="compare-tag tag-conv">Plat équivalent · Grande surface</div>
+          <div class="compare-dish-name">Risotto asperges (surgelé / traiteur standard)</div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-metrics">
+            <div class="metric-row"><div class="metric-icon">📍</div><div class="metric-label">Km moyen ingrédients</div><div class="metric-bar-wrap"><div class="metric-bar bar-bad" style="width:85%;height:6px;border-radius:3px;"></div><div class="metric-value" style="color:var(--red);">2 400 km</div></div></div>
+            <div class="metric-row"><div class="metric-icon">🇧🇪</div><div class="metric-label">Part belge</div><div class="metric-bar-wrap"><div class="metric-bar bar-bad" style="width:12%;height:6px;border-radius:3px;"></div><div class="metric-value" style="color:var(--red);">12%</div></div></div>
+            <div class="metric-row"><div class="metric-icon">✈️</div><div class="metric-label">Import aérien</div><div class="metric-bar-wrap"><div class="metric-value" style="color:var(--red);font-weight:600;">~18%</div></div></div>
+            <div class="metric-row"><div class="metric-icon">🗑️</div><div class="metric-label">Emballage</div><div class="metric-bar-wrap"><div class="metric-value" style="color:var(--red);">Plastique jetable</div></div></div>
+            <div class="metric-row"><div class="metric-icon">🚛</div><div class="metric-label">Livraison</div><div class="metric-bar-wrap"><div class="metric-value" style="color:var(--red);">Camion diesel</div></div></div>
+          </div>
+        </div>
+        <div class="compare-score-big">
+          <div class="score-circle sc-e">E</div>
+          <div style="font-size:0.875rem;color:var(--text-muted);">Score estimé · 8% A+B</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVRAISON -->
+<section style="background:var(--dark);padding:6rem 3rem;" id="livraison">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:var(--green-light);">Logistique verte</div>
+    <h2 class="section-title" style="color:var(--cream);">Livraison zéro émission</h2>
+    <p class="section-sub" style="color:rgba(245,240,232,0.6);">Pas de commande à la dernière minute. Nos livraisons sont planifiées, groupées et optimisées.</p>
+    <div class="delivery-grid">
+      <div class="delivery-card">
+        <div class="delivery-card-icon">🚲</div>
+        <div class="delivery-card-tag">B2C · Particuliers</div>
+        <div class="delivery-card-title">Livraison à vélo cargo</div>
+        <div class="delivery-card-desc">Vos repas planifiés à l'avance sont livrés dans un rayon de 15km depuis notre labo à Anderlecht. Commande minimum 48h avant. Créneaux fixes 2 à 3 fois par semaine.</div>
+        <div class="delivery-features">
+          <div class="delivery-feat"><span class="feat-check">✓</span> Plats inox réutilisables consignés</div>
+          <div class="delivery-feat"><span class="feat-check">✓</span> Sac isotherme consigné</div>
+          <div class="delivery-feat"><span class="feat-check">✓</span> Points relais partenaires (épiceries BXL)</div>
+          <div class="delivery-feat"><span class="feat-check">✓</span> Notification avant livraison</div>
+        </div>
+      </div>
+      <div class="delivery-card">
+        <div class="delivery-card-icon">⚡</div>
+        <div class="delivery-card-tag">B2B · Entreprises</div>
+        <div class="delivery-card-title">Véhicule électrique groupé</div>
+        <div class="delivery-card-desc">Pour les commandes d'entreprises (10+ repas), livraison quotidienne ou bi-hebdomadaire par camionnette électrique. Idéal pour cantines, événements, box repas employés.</div>
+        <div class="delivery-features">
+          <div class="delivery-feat"><span class="feat-check">✓</span> Livraison planifiable dès le lancement</div>
+          <div class="delivery-feat"><span class="feat-check">✓</span> Rapport écologique mensuel fourni</div>
+          <div class="delivery-feat"><span class="feat-check">✓</span> Menu rotatif personnalisable</div>
+          <div class="delivery-feat"><span class="feat-check">✓</span> Facturation 30j fin de mois</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSIGNE -->
+<section style="background:var(--cream);padding:6rem 3rem;" id="consigne">
+  <div class="section-inner">
+    <div class="section-eyebrow">Économie circulaire</div>
+    <h2 class="section-title">Le système de consigne</h2>
+    <p class="section-sub">Chaque plat est livré dans un contenant inox réutilisable. Rendez-le, récupérez un cashback.</p>
+    <div class="consigne-flow">
+      <div class="consigne-step">
+        <div class="consigne-step-num">1</div>
+        <div class="consigne-icon">🍱</div>
+        <div class="consigne-step-title">Vous commandez</div>
+        <div class="consigne-step-desc">Commande planifiée, plats livrés dans des contenants inox consignés. Dépôt de 3€/plat à la première commande.</div>
+      </div>
+      <div class="consigne-step">
+        <div class="consigne-step-num">2</div>
+        <div class="consigne-icon">😋</div>
+        <div class="consigne-step-title">Vous savourez</div>
+        <div class="consigne-step-desc">Repas chaud, plat réutilisable. Conservation optimale, sans emballage plastique.</div>
+      </div>
+      <div class="consigne-step">
+        <div class="consigne-step-num">3</div>
+        <div class="consigne-icon">↩️</div>
+        <div class="consigne-step-title">Vous rendez</div>
+        <div class="consigne-step-desc">À la prochaine livraison chez vous, ou dans un point relais partenaire à Bruxelles.</div>
+      </div>
+      <div class="consigne-step">
+        <div class="consigne-step-num">4</div>
+        <div class="consigne-icon">💚</div>
+        <div class="consigne-step-title">Vous récupérez</div>
+        <div class="consigne-step-desc">3€ de cashback par plat rendu. En déduction sur la prochaine commande ou en virement.</div>
+      </div>
+    </div>
+    <div class="cashback-note">
+      <div class="cashback-icon">💡</div>
+      <div class="cashback-text">
+        <strong>Pourquoi la déduction est plus rentable ?</strong> En choisissant la déduction sur votre prochaine commande, vous bénéficiez de <strong>3,50€ déduits</strong> au lieu de 3€ remboursés — soit un bonus de 50 centimes par plat. Un plat consigné = 15 à 20 utilisations = ~95% de réduction de l'impact emballage.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTEURS -->
+<section style="background:var(--dark);padding:6rem 3rem;" id="producteurs">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:var(--green-light);">Notre réseau</div>
+    <h2 class="section-title" style="color:var(--cream);">Producteurs partenaires</h2>
+    <p class="section-sub" style="color:rgba(245,240,232,0.6);">Nous travaillons exclusivement avec des producteurs dont nous connaissons les pratiques. Priorité à l'écologie, pas seulement à la proximité.</p>
+    <div class="producers-grid">
+      <div class="producer-card">
+        <div class="producer-icon">🌾</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.0625rem;color:var(--cream);">Ferme Van Damme</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.2rem;">Vilvorde · 12 km</div>
+        <div class="producer-method">Plein champ bio · Score A</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.75rem;line-height:1.6;">Asperges, pommes de terre, poireaux. Bio certifiée depuis 2011. Rotation des cultures, zéro pesticide.</div>
+      </div>
+      <div class="producer-card">
+        <div class="producer-icon">🌿</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.0625rem;color:var(--cream);">Urban Greens BXL</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.2rem;">Laeken · 4 km</div>
+        <div class="producer-method">Hydroponie · Énergie verte · Score B</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.75rem;line-height:1.6;">Herbes aromatiques, salades, basilic. 100% énergie solaire, eau en circuit fermé, zéro produit chimique.</div>
+      </div>
+      <div class="producer-card">
+        <div class="producer-icon">🍄</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.0625rem;color:var(--cream);">Champignonnière de Neder</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.2rem;">Neder-Over-Heembeek · 8 km</div>
+        <div class="producer-method">Culture intérieure · Chaleur fatale · Score B</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.75rem;line-height:1.6;">Shiitake, pleurotes, champignons de Paris. Substrat issu de marc de café de brasseries bruxelloises.</div>
+      </div>
+      <div class="producer-card">
+        <div class="producer-icon">🥕</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.0625rem;color:var(--cream);">Coopérative Terre & Sens</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.2rem;">Grez-Doiceau · 38 km</div>
+        <div class="producer-method">Agroécologie · Score A</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.75rem;line-height:1.6;">Carottes, betteraves, céleris, panais. Coopérative de 6 maraîchers, vente directe, haies bocagères.</div>
+      </div>
+      <div class="producer-card">
+        <div class="producer-icon">🌻</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.0625rem;color:var(--cream);">Soleil d'Huile SCRL</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.2rem;">Liège · 95 km</div>
+        <div class="producer-method">Pression à froid · Score B</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.75rem;line-height:1.6;">Huile de tournesol, colza belge. Pressage mécanique sans solvant, certifié Ecocert.</div>
+      </div>
+      <div class="producer-card">
+        <div class="producer-icon">🐄</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.0625rem;color:var(--cream);">Laiterie Benoît</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.2rem;">Gembloux · 55 km</div>
+        <div class="producer-method">Lait de pâturage · Score B</div>
+        <div style="font-size:0.8125rem;color:rgba(245,240,232,0.5);margin-top:0.75rem;line-height:1.6;">Beurre, fromage frais, crème. Vaches en pâturage 200j/an, alimentation locale, biogaz des déchets laitiers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Verdure<span>.</span></div>
+  <div class="footer-text">
+    Traiteur végétarien bruxellois · Produits locaux et écologiques · Livraison zéro émission · Plats consignés<br>
+    <span style="font-size:0.75rem;margin-top:0.5rem;display:block;opacity:0.6;">Cuisine centrale · Rue de Birmingham, Anderlecht · verdure.brussels</span>
+  </div>
+  <div class="footer-right">
+    <div style="margin-bottom:0.375rem;">B2B : <a href="mailto:pro@verdure.brussels" style="color:#5E9A57;text-decoration:none;">pro@verdure.brussels</a></div>
+    <div>Commandes : <a href="mailto:commander@verdure.brussels" style="color:#5E9A57;text-decoration:none;">commander@verdure.brussels</a></div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div id="modal-season" style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#5E9A57;margin-bottom:0.5rem;"></div>
+        <div class="modal-title" id="modal-title"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const dishes = [
+  {
+    title: 'Risotto asperges du Brabant',
+    season: '🌿 Printemps · Score global A · 78% A+B',
+    price: '14,90 €',
+    desc: 'Un risotto crémeux à base d\'asperges blanches de Vilvorde, récoltées en pleine saison (avril-juin). Riz arborio de Camargue, beurre fermier de Liège, bouillon fait maison.',
+    ingredients: [
+      { name: 'Asperges blanches', origin: 'Vilvorde', km: 12, score: 'A' },
+      { name: 'Riz arborio', origin: 'Camargue, FR', km: 920, score: 'C' },
+      { name: 'Beurre fermier', origin: 'Liège, BE', km: 95, score: 'B' },
+      { name: 'Parmesan AOP', origin: 'Émilie-Romagne', km: 1040, score: 'C' },
+      { name: 'Herbes fraîches', origin: 'Hydroponie BXL', km: 4, score: 'B' },
+    ],
+    abpct: 65, bcpct: 25, cpct: 10, avgkm: 18,
+    note: 'La Belgique ne produit pas de riz arborio. La Camargue est l\'alternative la plus proche et la plus durable (culture sans irrigation, non OGM). Test épeautre belge en cours.'
+  },
+  {
+    title: 'Salade jeunes pousses & radis',
+    season: '🌿 Printemps · Score global A · 91% A+B',
+    price: '11,50 €',
+    desc: 'Mélange de jeunes pousses cultivées en hydroponie à Bruxelles, radis croquants de plein champ, vinaigrette à l\'huile de colza belge et vinaigre de cidre local.',
+    ingredients: [
+      { name: 'Jeunes pousses', origin: 'Urban Greens BXL', km: 4, score: 'B' },
+      { name: 'Radis multicolores', origin: 'Grez-Doiceau', km: 38, score: 'A' },
+      { name: 'Huile colza', origin: 'Liège, BE', km: 95, score: 'B' },
+      { name: 'Vinaigre cidre', origin: 'Hainaut, BE', km: 60, score: 'A' },
+    ],
+    abpct: 91, bcpct: 0, cpct: 9, avgkm: 8,
+    note: '91% des ingrédients en score A ou B. Le plat le plus local de notre carte à cette saison.'
+  },
+  {
+    title: 'Dal lentilles corail & légumes racines',
+    season: '📅 Toute l\'année · Score global A- · 71% A+B',
+    price: '12,90 €',
+    desc: 'Dal épicé de lentilles corail du Puy, carottes et panais du Brabant, lait de coco (transport maritime uniquement), épices équitables.',
+    ingredients: [
+      { name: 'Lentilles corail', origin: 'Puy-en-Velay, FR', km: 780, score: 'C' },
+      { name: 'Carottes', origin: 'Brabant wallon', km: 38, score: 'A' },
+      { name: 'Panais', origin: 'Hainaut, BE', km: 65, score: 'A' },
+      { name: 'Lait de coco', origin: 'Thaïlande (bateau)', km: 9800, score: 'C' },
+      { name: 'Épices', origin: 'Commerce équitable', km: 'n/a', score: 'C' },
+    ],
+    abpct: 55, bcpct: 16, cpct: 29, avgkm: 42,
+    note: 'Le lait de coco est notre compromis le plus discutable. Transport maritime uniquement, pas aérien. Nous testons une alternative à base de crème de cajou français.'
+  },
+  {
+    title: 'Wrap épinards, feta & pignons',
+    season: '🌿 Printemps · Score global B · 65% A+B',
+    price: '13,50 €',
+    desc: 'Galette de blé belge garnie d\'épinards frais du Brabant, feta AOP de Grèce (transport maritime), pignons de pin et citron.',
+    ingredients: [
+      { name: 'Épinards frais', origin: 'Brabant flamand', km: 25, score: 'A' },
+      { name: 'Feta AOP', origin: 'Grèce (bateau)', km: 2100, score: 'C' },
+      { name: 'Galette blé', origin: 'Namur, BE', km: 80, score: 'A' },
+      { name: 'Pignons de pin', origin: 'Espagne', km: 1600, score: 'C' },
+      { name: 'Citron', origin: 'Espagne', km: 1700, score: 'C' },
+    ],
+    abpct: 40, bcpct: 25, cpct: 35, avgkm: 78,
+    note: 'La feta AOP ne peut légalement venir que de Grèce. Nous utilisons la plus petite quantité nécessaire pour l\'impact gustatif optimal. Citron espagnol en attendant de trouver un substitut local.'
+  },
+  {
+    title: 'Potée de légumes d\'hiver au miso',
+    season: '📅 Toute l\'année · Score global A · 85% A+B',
+    price: '13,90 €',
+    desc: 'Bouillon umami au miso blanc, poireaux, pommes de terre et panais de Wallonie, gingembre frais.',
+    ingredients: [
+      { name: 'Poireaux', origin: 'Brabant wallon', km: 40, score: 'A' },
+      { name: 'Pommes de terre', origin: 'Hainaut, BE', km: 70, score: 'A' },
+      { name: 'Panais', origin: 'Hainaut, BE', km: 65, score: 'A' },
+      { name: 'Miso blanc', origin: 'Japon (bateau)', km: 9200, score: 'C' },
+      { name: 'Gingembre', origin: 'Pays-Bas (serre)', km: 180, score: 'B' },
+    ],
+    abpct: 70, bcpct: 15, cpct: 15, avgkm: 28,
+    note: 'Le miso est un produit fermenté qui n\'a pas d\'équivalent local. Transport maritime, pas aérien. Durée de conservation longue = faible fréquence de commande. Nous explorons un miso belge artisanal (projet Gaume).'
+  },
+  {
+    title: 'Bento champignons & épeautre belge',
+    season: '🌿 Printemps · Score global A · 82% A+B',
+    price: '15,50 €',
+    desc: 'Épeautre belge de Namur, mélange de champignons locaux (shiitake, pleurotes, champignons de Paris), sauce soja et herbes.',
+    ingredients: [
+      { name: 'Épeautre belge', origin: 'Namur, BE', km: 75, score: 'A' },
+      { name: 'Shiitake & pleurotes', origin: 'Laeken, BXL', km: 8, score: 'B' },
+      { name: 'Champignons de Paris', origin: 'Neder-O-H, BXL', km: 6, score: 'B' },
+      { name: 'Sauce soja', origin: 'Pays-Bas', km: 200, score: 'C' },
+      { name: 'Herbes fraîches', origin: 'Urban Greens BXL', km: 4, score: 'B' },
+    ],
+    abpct: 60, bcpct: 22, cpct: 18, avgkm: 14,
+    note: 'Notre plat le plus urbain : champignons cultivés à 8km, herbes à 4km. L\'épeautre remplace avantageusement le riz importé dans ce bento.'
+  },
+];
+
+const scoreColors = { A: '#3A6B35', B: '#5E9A57', C: '#C8843A', D: '#E07030', E: '#B84040' };
+
+function openDish(idx) {
+  const d = dishes[idx] || dishes[0];
+  document.getElementById('modal-title').textContent = d.title;
+  document.getElementById('modal-season').textContent = d.season;
+  let ingRows = d.ingredients.map(i => `
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:0.75rem 1.25rem;border-bottom:1px solid #eee;align-items:center;font-size:0.875rem;">
+      <div>${i.name}</div>
+      <div style="color:#888;">${i.origin}</div>
+      <div style="color:#888;">${typeof i.km === 'number' ? i.km + ' km' : i.km}</div>
+      <div><span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:${scoreColors[i.score]};color:white;font-size:0.75rem;font-weight:700;">${i.score}</span></div>
+    </div>
+  `).join('');
+
+  document.getElementById('modal-body').innerHTML = `
+    <p style="font-size:0.9375rem;color:#6B7266;line-height:1.7;margin-bottom:1.5rem;">${d.desc}</p>
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;padding:1rem;background:#F5F0E8;border-radius:4px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:#3A6B35;color:white;display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:700;font-family:'Playfair Display',serif;flex-shrink:0;">A</div>
+      <div style="flex:1;">
+        <div style="font-size:0.75rem;color:#888;margin-bottom:0.375rem;">Composition écologique</div>
+        <div style="display:flex;height:10px;border-radius:4px;overflow:hidden;gap:2px;">
+          <div style="width:${d.abpct}%;background:#3A6B35;"></div>
+          <div style="width:${d.bcpct}%;background:#5E9A57;"></div>
+          <div style="width:${d.cpct}%;background:#C8843A;"></div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:0.375rem;">
+          <span style="font-size:0.7rem;color:#3A6B35;font-weight:600;">${d.abpct}% A</span>
+          <span style="font-size:0.7rem;color:#5E9A57;font-weight:600;">${d.bcpct}% B</span>
+          <span style="font-size:0.7rem;color:#C8843A;font-weight:600;">${d.cpct}% C</span>
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;">
+        <div style="font-size:1.25rem;font-weight:700;">∅ ${d.avgkm} km</div>
+        <div style="font-size:0.75rem;color:#888;">distance moy.</div>
+      </div>
+    </div>
+    <div style="font-size:0.875rem;font-weight:600;margin-bottom:0.5rem;color:#1C2118;">Détail ingrédients</div>
+    <div style="border:1px solid #eee;border-radius:4px;overflow:hidden;margin-bottom:1.25rem;">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:0.625rem 1.25rem;background:#1C2118;">
+        <span style="font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,240,232,0.5);">Ingrédient</span>
+        <span style="font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,240,232,0.5);">Origine</span>
+        <span style="font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,240,232,0.5);">Distance</span>
+        <span style="font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(245,240,232,0.5);">Score</span>
+      </div>
+      ${ingRows}
+    </div>
+    ${d.note ? `<div style="background:#D6E8D3;border-left:3px solid #3A6B35;border-radius:4px;padding:1rem 1.25rem;font-size:0.875rem;color:#2d5a30;line-height:1.6;"><strong style="display:block;margin-bottom:0.375rem;">Pourquoi cet import ?</strong>${d.note}</div>` : ''}
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid #eee;">
+      <div style="font-size:1.375rem;font-weight:600;">${d.price}</div>
+      <button onclick="closeModal()" style="background:#3A6B35;color:white;border:none;padding:0.75rem 1.75rem;border-radius:2px;font-size:0.9375rem;cursor:pointer;font-family:'DM Sans',sans-serif;">Commander ce plat →</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+function filterMenu(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.dish-card').forEach(card => {
+    if (type === 'tous') card.style.display = '';
+    else if (type === 'printemps') card.style.display = card.dataset.season === 'printemps' ? '' : 'none';
+    else if (type === 'annee') card.style.display = card.dataset.season === 'annee' ? '' : 'none';
+    else if (type === 'score-a') card.style.display = card.dataset.score === 'a' ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
